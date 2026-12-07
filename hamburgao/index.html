@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Hamburgão do Paulão &amp; Dina</title>
+<meta name="claude:search" content="Demonstração não oficial de página de cardápio para uma sanduicheria de família com duas unidades, toalha xadrez, cardápio por categorias, escolha de WhatsApp por unidade, botão do Maps e QR de avaliação. Itens ilustrativos.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@700;900&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lanchonete de família, acolhedora, de bairro
+   IDEA: a placa vinho com a faixa verde que fica acima do balcão + a toalha xadrez
+   COLOUR (da placa e da loja): vinho da placa, verde da faixa, amarelo das paredes, papel
+   TYPE: Playfair Display SC + Karla
+   LAYOUT: placa com endereço e Maps, xadrez, duas unidades, categorias fixas, cardápio, avaliação, rodapé */
+:root{--mus:#ffc72c;--wine:#8e1b2b;--green:#1d6e3a;--ink:#3a1a12;--paper:#fffaf0;--soft:#6d4a3c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Karla,system-ui,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.aviso{background:var(--ink);color:#fff;padding:10px 16px;font-size:14px;text-align:center}
+.placa{background:var(--wine);color:#fff;padding:30px 20px 28px;text-align:center;position:relative}
+.faixa{display:inline-block;background:var(--green);color:#fff;font:700 15px Karla,sans-serif;padding:6px 18px;border-radius:4px;box-shadow:0 0 0 2px #fff inset}
+h1{font:900 clamp(40px,12vw,68px)/1 "Playfair Display SC",Georgia,serif;margin:14px 0 0;text-wrap:balance}
+h1 span{display:block;font-size:.48em;font-weight:700;margin-top:8px;color:var(--mus)}
+.end{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:18px auto 0;max-width:520px;font-size:15px}
+.end svg{flex:none}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+button,.chip,.bt{font:700 16px Karla,sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid currentColor;cursor:pointer;background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.pedir{background:var(--mus);border-color:var(--mus);color:var(--ink)}
+.maps{background:#fff;border-color:#fff;color:var(--wine)}
+button:focus-visible,.chip:focus-visible,.bt:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+.xadrez{height:40px;background-color:#fff;background-image:linear-gradient(90deg,rgba(142,27,43,.85) 50%,transparent 50%),linear-gradient(rgba(142,27,43,.5) 50%,transparent 50%);background-size:26px 26px}
+.casas{max-width:720px;margin:0 auto;padding:26px 20px 6px;display:grid;gap:14px}
+.casas h2{margin:0 0 2px}
+.casa{background:var(--mus);border-radius:14px;padding:18px;display:grid;gap:6px}
+.casa h3{margin:0;font:900 22px/1.15 "Playfair Display SC",Georgia,serif}
+.casa p{margin:0;font-size:15px}
+.casa .btns{justify-content:flex-start;margin-top:8px}
+.casa .bt{min-height:44px;font-size:15px}
+.casa .zap{background:var(--green);border-color:var(--green);color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink);display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:22px}
+nav::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;font-size:15px;scroll-snap-align:start;border-color:var(--ink)}
+.chip[aria-current=true]{background:var(--ink);color:#fff}
+main{max-width:640px;margin:0 auto;padding:8px 20px 40px}
+h2{font:900 30px/1.1 "Playfair Display SC",Georgia,serif;margin:36px 0 6px;scroll-margin-top:80px;color:var(--wine)}
+.prato{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-bottom:1px dotted var(--soft)}
+.prato h3{margin:0;font-size:18px}
+.prato p{margin:0;color:var(--soft);font-size:15px}
+.preco{font-weight:700;white-space:nowrap;grid-row:1/3;grid-column:2;align-self:center}
+.selo{display:inline-block;margin-left:8px;transform:rotate(-6deg);border:2px solid var(--wine);color:var(--wine);border-radius:999px;padding:0 10px;font-size:13px;font-weight:700;vertical-align:middle}
+.ilustra{color:var(--soft);font-size:14px;margin:4px 0 0}
+.avalie{max-width:640px;margin:10px auto 0;padding:0 20px 40px}
+.avalie div.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border:2px dashed var(--green);border-radius:16px;padding:18px;background:#fff}
+.avalie h2{margin:0 0 4px;font-size:24px;color:var(--green)}
+.avalie p{margin:0;font-size:15px;color:var(--soft)}
+.qrbox{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px;line-height:0}
+.qrbox svg{width:112px;height:112px}
+footer{background:var(--ink);color:#fff;padding:30px 20px;text-align:center}
+footer .qrbox{display:inline-block;border-color:#fff;margin-bottom:12px}
+footer p{margin:6px 0;font-size:15px}
+dialog{border:0;border-radius:18px;padding:24px;max-width:340px;width:calc(100% - 32px);background:var(--paper);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:rgba(58,26,18,.6)}
+dialog h2{margin:0 0 8px;font-size:24px}
+dialog .lista{display:grid;gap:10px;margin:14px 0}
+dialog .zap{background:var(--green);border-color:var(--green);color:#fff;width:100%}
+dialog .fechar{width:100%}
+.nota-demo{background:var(--mus);border-radius:10px;padding:10px 12px;font-size:15px;margin:0}
+@media(min-width:700px){.casas{grid-template-columns:1fr 1fr}.casas h2{grid-column:1/-1}}
+@media(max-width:400px){.avalie div.card{grid-template-columns:1fr;justify-items:center;text-align:center}}
+b,.preco{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="aviso" role="note">Demonstração não oficial feita por Alexander Souza. Não é o site do Hamburgão do Paulão &amp; Dina; itens e preços são ilustrativos.</div>
+<header class="placa">
+  <span class="faixa">Hamburgão e hot dog</span>
+  <h1>Hamburgão <span>do Paulão &amp; Dina</span></h1>
+  <p class="end"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>R. Edmundo Pinto, 18, Manoel Julião · e quiosque na Praça da Revolução</p>
+  <div class="btns">
+    <button class="pedir" data-pedir><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Pedir pelo WhatsApp</button>
+    <a class="bt maps" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Edmundo+Pinto%2C+18%2C+Manoel+Juli%C3%A3o%2C+Rio+Branco+-+AC" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Abrir no Maps</a>
+  </div>
+</header>
+<div class="xadrez" aria-hidden="true"></div>
+<section class="casas" aria-labelledby="t-casas">
+  <h2 id="t-casas">Duas casas, o mesmo lanche</h2>
+  <article class="casa">
+    <h3>Manoel Julião</h3>
+    <p>R. Edmundo Pinto, 18 · a partir das 18h</p>
+    <div class="btns">
+      <button class="bt zap" data-pedir="Manoel Julião"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp Manoel Julião</button>
+      <a class="bt" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Edmundo+Pinto%2C+18%2C+Manoel+Juli%C3%A3o%2C+Rio+Branco+-+AC" target="_blank" rel="noopener">Maps</a>
+    </div>
+  </article>
+  <article class="casa">
+    <h3>Praça da Revolução</h3>
+    <p>Quiosque no Centro · a partir das 18h</p>
+    <div class="btns">
+      <button class="bt zap" data-pedir="Praça da Revolução"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp Praça da Revolução</button>
+      <a class="bt" href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C3%A7a+da+Revolu%C3%A7%C3%A3o%2C+Centro%2C+Rio+Branco+-+AC" target="_blank" rel="noopener">Maps</a>
+    </div>
+  </article>
+</section>
+<nav id="nav" aria-label="Categorias do cardápio"></nav>
+<main id="menu"><p class="ilustra">Exemplo de cardápio. Na versão final entram os lanches e preços reais.</p></main>
+<section class="avalie" aria-labelledby="t-av">
+  <div class="card">
+    <div class="qrbox"><svg viewBox="0 0 21 21" role="img" aria-label="QR code de exemplo para avaliar no Google" data-qr="29"></svg></div>
+    <div><h2 id="t-av">Gostou do lanche?</h2><p>Aponte a câmera e deixe sua avaliação no Google. Na versão final este QR leva direto para a página de avaliação da loja.</p></div>
+  </div>
+</section>
+<footer>
+  <div class="qrbox"><svg viewBox="0 0 21 21" role="img" aria-label="QR code de exemplo do cardápio" data-qr="11"></svg></div>
+  <p><b>QR code para a mesa e o balcão.</b> O cliente aponta a câmera e abre este cardápio.</p>
+  <p>Demonstração não oficial feita por Alexander Souza. Nenhum pedido é enviado por esta página.</p>
+</footer>
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <h2 id="dlg-t">Pedir em qual casa?</h2>
+  <div class="lista" id="escolha">
+    <button class="bt zap" data-casa="Manoel Julião"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp Manoel Julião</button>
+    <button class="bt zap" data-casa="Praça da Revolução"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp Praça da Revolução</button>
+  </div>
+  <p class="nota-demo" id="msg" hidden></p>
+  <button class="bt fechar" id="ok" style="margin-top:12px">Fechar</button>
+</dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="wa" fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.7-1.1-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.6-.1 1.3Z"/></defs></svg>
+<script>
+{
+const M=[["Lanches","lanches",[["Hamburgão da casa","Pão de hambúrguer, carne 180 g, queijo, presunto, ovo e salada","R$ 26,00",1],["X-Salada","Carne 120 g, queijo, alface, tomate e maionese da casa","R$ 18,00"],["X-Bacon","Carne 120 g, bacon, queijo e salada","R$ 22,00"],["X-Frango","Frango desfiado, catupiry, milho e salada","R$ 21,00"]]],["Hot dog","hotdog",[["Hot dog completo","Duas salsichas, purê, milho, batata palha e vinagrete","R$ 15,00",1],["Hot dog simples","Salsicha, molho e batata palha","R$ 10,00"]]],["Porções","porcoes",[["Batata frita","Porção para dois","R$ 20,00"],["Calabresa acebolada","Com pão francês","R$ 28,00"]]],["Bebidas","bebidas",[["Refrigerante 1 L","Gelado","R$ 10,00"],["Suco de cupuaçu","500 ml","R$ 9,00"],["Água mineral","500 ml","R$ 4,00"]]]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const nav=document.getElementById("nav"),menu=document.getElementById("menu");
+nav.innerHTML=M.map(([n,id],i)=>`<a class="chip" href="#${id}" aria-current="${i===0}">${esc(n)}</a>`).join("");
+menu.insertAdjacentHTML("beforeend",M.map(([n,id,its])=>`<section><h2 id="${id}">${esc(n)}</h2>${its.map(([t,d,p,s])=>`<div class="prato"><h3>${esc(t)}${s?'<span class="selo">receita da casa</span>':''}</h3><p>${esc(d)}</p><span class="preco">${esc(p)}</span></div>`).join("")}</section>`).join(""));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nav.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-current",c.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-30% 0px -60% 0px"});
+M.forEach(([,id])=>io.observe(document.getElementById(id)));
+const dlg=document.getElementById("dlg"),escolha=document.getElementById("escolha"),msg=document.getElementById("msg");
+const aviso=c=>{escolha.hidden=true;msg.hidden=false;msg.textContent=`É só uma demonstração. Na versão oficial, este botão abre o WhatsApp da casa ${c} com o pedido já escrito.`};
+const abrir=c=>{escolha.hidden=!!c;msg.hidden=!c;if(c)aviso(c);try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}};
+document.querySelectorAll("[data-pedir]").forEach(b=>b.addEventListener("click",()=>abrir(b.dataset.pedir)));
+escolha.addEventListener("click",e=>{const b=e.target.closest("[data-casa]");if(b)aviso(b.dataset.casa)});
+document.getElementById("ok").addEventListener("click",()=>dlg.close());
+const qr=(el,seed,cor)=>{let r="",s=seed;const box=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="${cor}"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="${cor}"/>`;
+for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;s=(s*1103515245+12345)%2147483648;if(s%3===0)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${cor}"/>`}
+el.innerHTML=box(0,0)+box(14,0)+box(0,14)+r};
+document.querySelectorAll("[data-qr]").forEach(el=>qr(el,+el.dataset.qr,"#3a1a12"));
+}
+</script>
+</body>
+</html>

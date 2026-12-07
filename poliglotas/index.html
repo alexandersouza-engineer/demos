@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Poliglotas Lanches</title>
+<meta name="claude:search" content="Demonstração não oficial de página de cardápio para lanchonete com marmitex no almoço e lanches à noite, faixa preta com letras brancas e verde-limão da placa, troca de turno, tabela de tamanhos, Maps e QR de avaliação. Itens ilustrativos.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lanchonete de bairro que serve o almoço e a noite
+   IDEA: o banner preto "LANCHES / MARMITEX" da porta e a placa verde-clara da fachada; a casa tem dois turnos
+   COLOUR (da placa e do banner): preto, branco, verde-limão, papel
+   TYPE: Oswald (letra de banner) + Nunito Sans
+   LAYOUT: banner, endereço + Maps, chave de turno, cardápio do turno, tabela de tamanhos, avaliação */
+:root{--blk:#171717;--white:#ffffff;--lime:#9bd45a;--limed:#3f7a1c;--paper:#f5f7f0;--soft:#5b6158}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--blk);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.aviso{background:var(--lime);color:var(--blk);padding:10px 16px;font-size:14px;font-weight:700;text-align:center}
+header{background:var(--blk);color:var(--white);padding:30px 20px 26px}
+.wrap{max-width:640px;margin:0 auto}
+h1{margin:0;font:700 clamp(54px,17vw,96px)/.9 Oswald,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+h1 span{display:block;font-size:.42em;font-weight:500;letter-spacing:.32em;color:var(--lime);margin-top:6px}
+.end{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;font-size:15px}
+.end svg{flex:none;margin-top:2px;color:var(--lime)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button,.bt{font:800 16px "Nunito Sans",sans-serif;min-height:48px;padding:0 20px;border-radius:8px;border:2px solid currentColor;cursor:pointer;background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.pedir{background:var(--lime);border-color:var(--lime);color:var(--blk)}
+.maps{color:var(--white)}
+button:focus-visible,.bt:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.turno{position:sticky;top:0;z-index:5;background:var(--paper);padding:14px 20px;border-bottom:2px solid var(--blk)}
+.chave{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;background:var(--blk);border-radius:10px;padding:4px;gap:4px}
+.chave button{border:0;border-radius:7px;color:var(--white);min-height:46px;font-family:Oswald,sans-serif;font-weight:500;font-size:18px;letter-spacing:.04em}
+.chave button[aria-pressed=true]{background:var(--lime);color:var(--blk)}
+main{max-width:640px;margin:0 auto;padding:6px 20px 30px}
+.ilustra{color:var(--soft);font-size:14px;margin:12px 0 0}
+.chamada{margin:18px 0 0;font:700 28px/1.1 Oswald,sans-serif;text-transform:uppercase}
+.chamada small{display:block;font:400 16px "Nunito Sans",sans-serif;text-transform:none;color:var(--soft);margin-top:6px}
+h2{font:700 22px/1.2 Oswald,sans-serif;text-transform:uppercase;margin:28px 0 4px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:3px;background:var(--lime)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid #d7dccf}
+.item h3{margin:0;font-size:18px}
+.item p{margin:0;color:var(--soft);font-size:15px}
+.preco{font-weight:800;white-space:nowrap;grid-row:1/3;grid-column:2;align-self:center}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+caption{text-align:left;color:var(--soft);font-size:14px;padding-bottom:6px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #d7dccf}
+thead th{background:var(--blk);color:var(--white);font:500 15px Oswald,sans-serif;letter-spacing:.04em}
+td:not(:first-child),th:not(:first-child){text-align:right}
+.cartoes{max-width:640px;margin:0 auto;padding:0 20px 36px;display:grid;gap:14px}
+.cartao{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--white);border:2px solid var(--blk);border-radius:12px;padding:18px}
+.cartao.av{background:var(--blk);color:var(--white);border-color:var(--blk)}
+.cartao.av p{color:#cfd3cb}
+.cartao h2{margin:0;font-size:20px}
+.cartao h2::after{display:none}
+.cartao p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.qrbox{background:#fff;border-radius:8px;padding:6px;line-height:0;border:2px solid var(--lime)}
+.qrbox svg{width:104px;height:104px}
+footer{background:var(--blk);color:#cfd3cb;padding:24px 20px 34px;text-align:center;font-size:15px}
+dialog{border:0;border-radius:14px;padding:22px;max-width:330px;background:var(--white);color:var(--blk);overscroll-behavior:contain;border-top:8px solid var(--lime)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+@media(max-width:400px){.cartao{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.preco,td{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="aviso" role="note">Demonstração não oficial feita por Alexander Souza. Não é o site do Poliglotas Lanches; itens e preços são ilustrativos.</div>
+<header>
+  <div class="wrap">
+    <h1>Poliglotas <span>Lanches · Marmitex</span></h1>
+    <p class="end"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Tv. Camboriú, 1212, Bosque, Rio Branco</p>
+    <div class="btns">
+      <button class="pedir" data-pedir><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.7-1.1-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.6-.1 1.3Z"/></svg>Pedir pelo WhatsApp</button>
+      <a class="bt maps" href="https://www.google.com/maps/search/?api=1&amp;query=Tv.+Cambori%C3%BA%2C+1212%2C+Bosque%2C+Rio+Branco+-+AC" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Abrir no Maps</a>
+    </div>
+  </div>
+</header>
+<div class="turno"><div class="chave" role="group" aria-label="Escolha o turno">
+  <button aria-pressed="true" data-t="almoco">Almoço</button><button aria-pressed="false" data-t="noite">Noite</button>
+</div></div>
+<main id="menu" aria-live="polite"></main>
+<section class="cartoes">
+  <div class="cartao av"><div class="qrbox"><svg viewBox="0 0 21 21" role="img" aria-label="QR code de exemplo para avaliar no Google" data-qr="57"></svg></div><div><h2>Comeu bem? Avalie no Google</h2><p>Aponte a câmera e deixe sua avaliação. Na versão final este QR leva direto para a página da loja no Google.</p></div></div>
+  <div class="cartao"><div class="qrbox"><svg viewBox="0 0 21 21" role="img" aria-label="QR code de exemplo do cardápio" data-qr="17"></svg></div><div><h2>QR na mesa e na tampa da marmita</h2><p>O cliente abre o cardápio do turno certo no celular.</p></div></div>
+</section>
+<footer>Demonstração não oficial feita por Alexander Souza. Nenhum pedido é enviado por esta página.</footer>
+<dialog id="dlg"><h2 style="margin-top:0">É só uma demonstração</h2><p>Na versão oficial, este botão abre o WhatsApp do Poliglotas com o pedido já escrito.</p><button class="pedir" id="ok">Entendi</button></dialog>
+<script>
+{
+const T={
+almoco:{chamada:"Marmitex do dia",sub:"Arroz, feijão, salada e o acompanhamento que você escolher.",
+ grupos:[["Pratos do dia",[["Peixe frito","Com farofa e vinagrete","R$ 22,00"],["Camarão no tucupi","Com jambu e arroz","R$ 32,00"],["Frango assado","Com batata frita","R$ 20,00"],["Carne de panela","Com purê","R$ 23,00"]]]],
+ tabela:[["Pequena","1 mistura","R$ 18,00"],["Média","1 mistura + fritas","R$ 22,00"],["Grande","2 misturas + fritas","R$ 28,00"]]},
+noite:{chamada:"Lanches da noite",sub:"Pão macio, chapa quente e porções para dividir.",
+ grupos:[["Hambúrgueres",[["X-Poliglota","Carne 150 g, queijo, presunto, ovo, bacon e salada","R$ 26,00"],["X-Tudo","Duas carnes, calabresa, frango, ovo e queijo","R$ 32,00"],["X-Salada","Carne 120 g, queijo e salada","R$ 18,00"]]],["Porções",[["Batata com cheddar e bacon","Serve dois","R$ 28,00"],["Isca de peixe","Com molho tártaro","R$ 34,00"]]],["Bebidas",[["Suco de cupuaçu","500 ml","R$ 9,00"],["Refrigerante 1 L","Gelado","R$ 10,00"]]]]}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const menu=document.getElementById("menu"),chave=document.querySelector(".chave");
+const draw=t=>{const d=T[t];menu.innerHTML=`<p class="ilustra">Exemplo de cardápio. Na versão final entram os pratos e preços reais.</p><p class="chamada">${esc(d.chamada)}<small>${esc(d.sub)}</small></p>`+
+ d.grupos.map(([g,its])=>`<h2>${esc(g)}</h2>`+its.map(([n,x,p])=>`<div class="item"><h3>${esc(n)}</h3><p>${esc(x)}</p><span class="preco">${esc(p)}</span></div>`).join("")).join("")+
+ (d.tabela?`<h2>Tamanhos</h2><table><caption>Preço da marmitex por tamanho</caption><thead><tr><th scope="col">Tamanho</th><th scope="col">Vem com</th><th scope="col">Preço</th></tr></thead><tbody>${d.tabela.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table>`:"");
+ chave.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t))};
+chave.addEventListener("click",e=>{const b=e.target.closest("button");if(b)draw(b.dataset.t)});
+draw(new Date().getHours()>=16?"noite":"almoco");
+const dlg=document.getElementById("dlg");
+document.querySelectorAll("[data-pedir]").forEach(b=>b.addEventListener("click",()=>{try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}));
+document.getElementById("ok").addEventListener("click",()=>dlg.close());
+const qr=(el,seed,cor)=>{let r="",s=seed;const box=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="${cor}"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="${cor}"/>`;
+for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;s=(s*1103515245+12345)%2147483648;if(s%3===0)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${cor}"/>`}
+el.innerHTML=box(0,0)+box(14,0)+box(0,14)+r};
+document.querySelectorAll("[data-qr]").forEach(el=>qr(el,+el.dataset.qr,"#171717"));
+}
+</script>
+</body>
+</html>

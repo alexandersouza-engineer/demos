@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Route Burgers AC</title>
+<meta name="claude:search" content="Demonstração não oficial de página de cardápio para uma hamburgueria com escudo de rodovia e letreiro neon amarelo, cardápio como paradas ao longo da pista, endereço com botão do Maps e QR de avaliação. Itens ilustrativos.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+/* VOICE: estrada à noite, direto como placa de rodovia
+   IDEA: o letreiro da fachada: escudo de rodovia vermelho e branco + "Burgers" em neon amarelo no preto
+   COLOUR (da logo): preto da fachada, amarelo neon, vermelho e creme do escudo, asfalto
+   TYPE: Overpass (placas) + Yellowtail (o script do neon)
+   LAYOUT: letreiro, endereço + Maps, pista, abas de saída, paradas, avaliação */
+:root{--night:#121212;--asf:#232326;--neon:#ffd43b;--red:#c8202f;--cream:#f4ecdc;--soft:#a9a9ae}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.aviso{background:var(--neon);color:#1d1d1d;padding:10px 16px;font-size:14px;font-weight:600;text-align:center}
+header{padding:34px 18px 8px;text-align:center}
+.letreiro{display:inline-grid;justify-items:center}
+.escudo{width:150px;height:auto;display:block}
+.neon{font:400 clamp(64px,19vw,104px)/.9 Yellowtail,cursive;color:var(--neon);margin:-6px 0 0;text-shadow:0 0 6px rgba(255,212,59,.75),0 0 22px rgba(255,212,59,.45)}
+.neon.liga{animation:liga 1.4s steps(1) 1}
+@keyframes liga{0%,12%,30%{opacity:.25;text-shadow:none}8%,20%,40%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.neon.liga{animation:none}.pista::after{animation:none}}
+.sub{margin:14px 0 0;font-weight:800;letter-spacing:.02em;color:var(--soft)}
+.endereco{display:inline-flex;align-items:center;gap:10px;margin:18px auto 0;background:var(--asf);border:2px solid var(--cream);border-radius:10px;padding:10px 14px;font-weight:600;font-size:15px;text-align:left}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px 18px 24px}
+button,.bt{font:800 16px Overpass,sans-serif;min-height:50px;padding:0 20px;border-radius:10px;border:2px solid var(--cream);cursor:pointer;background:transparent;color:var(--cream);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pedir{background:var(--neon);border-color:var(--neon);color:#1d1d1d}
+.maps{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,.bt:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+.pista{height:64px;background:var(--asf);position:relative;overflow:hidden;border-block:4px solid var(--cream)}
+.pista::after{content:"";position:absolute;left:0;right:0;top:27px;height:6px;background:repeating-linear-gradient(90deg,var(--neon) 0 46px,transparent 46px 84px);animation:anda 1.6s linear 3}
+@keyframes anda{to{background-position:84px 0}}
+.saidas{position:sticky;top:0;z-index:5;background:var(--night);display:flex;gap:10px;overflow-x:auto;padding:12px 18px;scroll-snap-type:x mandatory;border-bottom:1px solid #333;scrollbar-width:none}
+.saidas::-webkit-scrollbar{display:none}
+.saidas button{flex:none;scroll-snap-align:start;min-height:46px;font-size:15px;border-radius:8px}
+.saidas button[aria-selected=true]{background:var(--cream);color:var(--red);border-color:var(--cream)}
+main{max-width:620px;margin:0 auto;padding:10px 18px 30px}
+.ilustra{color:var(--soft);font-size:14px}
+.trecho{position:relative;padding-left:46px}
+.trecho::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(var(--neon) 0 18px,transparent 18px 32px)}
+.parada{position:relative;padding:16px 0 18px;border-bottom:1px solid #333}
+.parada::before{content:"";position:absolute;left:-38px;top:20px;width:20px;height:20px;border-radius:50%;background:var(--cream);border:4px solid var(--red)}
+.parada h3{margin:0;font-size:19px;font-weight:800}
+.parada p{margin:2px 0 6px;color:var(--soft);font-size:15px}
+.km{display:inline-block;background:var(--cream);color:var(--night);font-weight:900;padding:2px 10px;border-radius:6px;white-space:nowrap}
+.destaque{display:inline-block;margin-left:8px;font:400 20px Yellowtail,cursive;color:var(--neon);vertical-align:middle}
+.cartoes{max-width:620px;margin:0 auto;padding:0 18px 36px;display:grid;gap:14px}
+.cartao{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--asf);border:2px solid var(--cream);border-radius:14px;padding:18px}
+.cartao.av{border-color:var(--neon)}
+.cartao h2{margin:0;font-size:19px;font-weight:900}
+.cartao p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.qrbox{background:#fff;border-radius:8px;padding:6px;line-height:0}
+.qrbox svg{width:104px;height:104px}
+footer{padding:22px 18px 34px;text-align:center;color:var(--soft);font-size:15px}
+dialog{border:3px solid var(--cream);border-radius:14px;padding:22px;max-width:330px;background:var(--asf);color:var(--cream);overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+@media(max-width:400px){.cartao{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.km,b{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="aviso" role="note">Demonstração não oficial feita por Alexander Souza. Não é o site da Route Burgers; itens e preços são ilustrativos.</div>
+<header>
+  <h1 class="letreiro" aria-label="Route Burgers">
+    <svg class="escudo" viewBox="0 0 120 110" aria-hidden="true">
+      <path d="M8 6h104c0 10 4 16 4 26 0 40-26 60-56 74C30 92 4 72 4 32 4 22 8 16 8 6Z" fill="#f4ecdc" stroke="#121212" stroke-width="3"/>
+      <path d="M8 6h104c0 6 2 11 3 17H5c1-6 3-11 3-17Z" fill="#c8202f"/>
+      <text x="60" y="19" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="900" font-size="11" fill="#fff">RIO BRANCO · AC</text>
+      <text x="60" y="58" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="900" font-size="25" fill="#121212">ROUTE</text>
+      <text x="60" y="76" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="800" font-size="9" fill="#121212">HAMBURGUERIA</text>
+    </svg>
+    <span class="neon liga">Burgers</span>
+  </h1>
+  <p class="sub">Abre às 17h</p>
+  <div class="endereco"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>R. Veterano R. Pinto, 258, Manoel Julião, Rio Branco</div>
+</header>
+<div class="acoes">
+  <button class="pedir" data-pedir><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.7-1.1-4.5-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.6-.1 1.3Z"/></svg>Pedir pelo WhatsApp</button>
+  <a class="bt maps" href="https://www.google.com/maps/search/?api=1&amp;query=R.+Veterano+R.+Pinto%2C+258%2C+Manoel+Juli%C3%A3o%2C+Rio+Branco+-+AC" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M19 5H9M19 5v10" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Como chegar (Maps)</a>
+</div>
+<div class="pista" aria-hidden="true"></div>
+<div class="saidas" role="tablist" aria-label="Categorias" id="tabs"></div>
+<main>
+  <p class="ilustra">Exemplo de cardápio. Na versão final entram os lanches e preços reais.</p>
+  <div class="trecho" id="lista" role="tabpanel" aria-labelledby="tab-ativa"></div>
+</main>
+<section class="cartoes">
+  <div class="cartao av"><div class="qrbox"><svg viewBox="0 0 21 21" role="img" aria-label="QR code de exemplo para avaliar no Google" data-qr="41"></svg></div><div><h2>Curtiu a parada? Avalie no Google</h2><p>O cliente aponta a câmera e cai direto na página de avaliação da Route. Na versão final o QR é o link real.</p></div></div>
+  <div class="cartao"><div class="qrbox"><svg viewBox="0 0 21 21" role="img" aria-label="QR code de exemplo do cardápio" data-qr="23"></svg></div><div><h2>QR na mesa e no balcão</h2><p>Abre este cardápio no celular do cliente, sem baixar nada.</p></div></div>
+</section>
+<footer>Demonstração não oficial feita por Alexander Souza. Nenhum pedido é enviado por esta página.</footer>
+<dialog id="dlg"><h2 style="margin-top:0">É só uma demonstração</h2><p>Na versão oficial, este botão abre o WhatsApp da Route Burgers com o pedido já escrito.</p><button class="pedir" id="ok">Entendi</button></dialog>
+<script>
+{
+const M={"Burgers":[["Route Classic","Blend 160 g, cheddar, picles e molho da casa","R$ 27,00",1],["Route 66","Blend 160 g, bacon, cebola crispy e barbecue","R$ 32,00"],["Smash duplo","Dois smash de 90 g e cheddar duplo","R$ 29,00"],["Frango crocante","Sobrecoxa empanada, alface e maionese temperada","R$ 26,00"]],"Mini burgers":[["Caixa com 6 minis","Seis mini burgers de 50 g, para dividir","R$ 39,00",1],["Caixa com 12 minis","Para a mesa toda","R$ 72,00"]],"Acompanhamentos":[["Fritas rústicas","Com páprica","R$ 16,00"],["Onion rings","Porção média","R$ 19,00"]],"Bebidas":[["Refrigerante lata","350 ml","R$ 6,00"],["Milkshake","400 ml, três sabores","R$ 17,00"]]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const tabs=document.getElementById("tabs"),lista=document.getElementById("lista");let atual="Burgers";
+const draw=()=>{tabs.innerHTML=Object.keys(M).map(k=>`<button role="tab" ${k===atual?'id="tab-ativa"':''} aria-selected="${k===atual}" tabindex="${k===atual?0:-1}" data-k="${esc(k)}">Saída ${esc(k)}</button>`).join("");
+lista.innerHTML=M[atual].map(([t,d,p,s])=>`<div class="parada"><h3>${esc(t)}${s?'<span class="destaque">a mais pedida</span>':''}</h3><p>${esc(d)}</p><span class="km">${esc(p)}</span></div>`).join("")};
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b){atual=b.dataset.k;draw();tabs.querySelector('[aria-selected="true"]').focus()}});
+tabs.addEventListener("keydown",e=>{const ks=Object.keys(M),i=ks.indexOf(atual);if(e.key==="ArrowRight"||e.key==="ArrowLeft"){atual=ks[(i+(e.key==="ArrowRight"?1:ks.length-1))%ks.length];draw();tabs.querySelector('[aria-selected="true"]').focus()}});
+draw();
+const dlg=document.getElementById("dlg");
+document.querySelectorAll("[data-pedir]").forEach(b=>b.addEventListener("click",()=>{try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}));
+document.getElementById("ok").addEventListener("click",()=>dlg.close());
+const qr=(el,seed,cor)=>{let r="",s=seed;const box=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="${cor}"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="${cor}"/>`;
+for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;s=(s*1103515245+12345)%2147483648;if(s%3===0)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${cor}"/>`}
+el.innerHTML=box(0,0)+box(14,0)+box(0,14)+r};
+document.querySelectorAll("[data-qr]").forEach(el=>qr(el,+el.dataset.qr,"#121212"));
+}
+</script>
+</body>
+</html>
